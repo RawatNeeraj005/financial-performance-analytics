@@ -5,7 +5,7 @@
 > script so every SQL and Python file runs without a Kaggle login. All numbers in this repo come from that
 > sample and are labelled as such.
 
-Author: [YOUR NAME] - Senior Analytics Engineer / BI Developer - [LINKEDIN_URL] - [EMAIL]
+Author: Neeraj Rawat - Senior Analytics Engineer / BI Developer - [LINKEDIN_URL] - [EMAIL]
 
 ---
 
