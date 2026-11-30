@@ -18,6 +18,51 @@ Kaggle dataset was loaded.
 | `tableau_products.png` | Products dashboard with Pareto |
 | `tableau_regions.png` | Regions dashboard drilled to country |
 
+## Dashboard mockups (rendered design mockups, not screenshots)
+
+These PNGs are design mockups, not Power BI and Tableau screenshots. They follow the page layouts in the dashboard design doc and every number on them is computed from the synthetic sample by `screenshots/mockups/generate_mockups.py`, which runs the SQL layer in `sql/01..06` (run in an in-memory SQLite database) and the back-test logic in `python/forecast_baseline.py`. The canvas is deliberately neutral (no product UI, logos or fonts) and each image carries a "Design mockup - synthetic sample data" footer. Charts follow a shared standard: one value axis per chart, so dual-axis visuals in the design doc are drawn as stacked single-axis panels, and pie tiles as segmented bars. The real screenshots listed above are still to be captured; the mockups do not replace them.
+
+```bash
+pip install -r python/requirements.txt matplotlib
+python screenshots/mockups/generate_mockups.py   # writes screenshots/mockups/*.png (3200 x 1800, 16:9)
+```
+
+**Power BI page 1 - Executive Summary**
+
+![Power BI page 1 - Executive Summary - design mockup](mockups/pbi_mock_01_executive_summary.png)
+
+*Design mockup rendered from synthetic sample data; real screenshots to be added after building in Power BI and Tableau.*
+
+**Power BI page 2 - P&L matrix, waterfall and opex what-if**
+
+![Power BI page 2 - P&L matrix, waterfall and opex what-if - design mockup](mockups/pbi_mock_02_pnl_waterfall.png)
+
+*Design mockup rendered from synthetic sample data; real screenshots to be added after building in Power BI and Tableau.*
+
+**Power BI page 3 - Product Performance**
+
+![Power BI page 3 - Product Performance - design mockup](mockups/pbi_mock_03_product_pareto.png)
+
+*Design mockup rendered from synthetic sample data; real screenshots to be added after building in Power BI and Tableau.*
+
+**Power BI page 4 - Regional Performance**
+
+![Power BI page 4 - Regional Performance - design mockup](mockups/pbi_mock_04_regional.png)
+
+*Design mockup rendered from synthetic sample data; real screenshots to be added after building in Power BI and Tableau.*
+
+**Power BI page 5 - Forecast detail**
+
+![Power BI page 5 - Forecast detail - design mockup](mockups/pbi_mock_05_forecast_methods.png)
+
+*Design mockup rendered from synthetic sample data; real screenshots to be added after building in Power BI and Tableau.*
+
+**Tableau - Executive Overview dashboard**
+
+![Tableau - Executive Overview dashboard - design mockup](mockups/tableau_mock_executive_overview.png)
+
+*Design mockup rendered from synthetic sample data; real screenshots to be added after building in Power BI and Tableau.*
+
 ## Wireframe - Executive Summary
 
 ```

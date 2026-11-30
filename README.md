@@ -121,6 +121,51 @@ python python/forecast_baseline.py
   [tableau/calculated_fields.md](tableau/calculated_fields.md), build the dashboards per DashboardDesign.md.
 - Check both against the expected sample KPIs in DataModel.md.
 
+### Dashboard mockups
+
+These PNGs are design mockups, not Power BI and Tableau screenshots. They follow the page layouts in the dashboard design doc and every number on them is computed from the synthetic sample by `screenshots/mockups/generate_mockups.py`, which runs the SQL layer in `sql/01..06` (run in an in-memory SQLite database) and the back-test logic in `python/forecast_baseline.py`. The canvas is deliberately neutral (no product UI, logos or fonts) and each image carries a "Design mockup - synthetic sample data" footer. Charts follow a shared standard: one value axis per chart, so dual-axis visuals in the design doc are drawn as stacked single-axis panels, and pie tiles as segmented bars.
+
+```bash
+pip install -r python/requirements.txt matplotlib
+python screenshots/mockups/generate_mockups.py   # writes screenshots/mockups/*.png (3200 x 1800, 16:9)
+```
+
+**Power BI page 1 - Executive Summary**
+
+![Power BI page 1 - Executive Summary - design mockup](screenshots/mockups/pbi_mock_01_executive_summary.png)
+
+*Design mockup rendered from synthetic sample data; real screenshots to be added after building in Power BI and Tableau.*
+
+**Power BI page 2 - P&L matrix, waterfall and opex what-if**
+
+![Power BI page 2 - P&L matrix, waterfall and opex what-if - design mockup](screenshots/mockups/pbi_mock_02_pnl_waterfall.png)
+
+*Design mockup rendered from synthetic sample data; real screenshots to be added after building in Power BI and Tableau.*
+
+**Power BI page 3 - Product Performance**
+
+![Power BI page 3 - Product Performance - design mockup](screenshots/mockups/pbi_mock_03_product_pareto.png)
+
+*Design mockup rendered from synthetic sample data; real screenshots to be added after building in Power BI and Tableau.*
+
+**Power BI page 4 - Regional Performance**
+
+![Power BI page 4 - Regional Performance - design mockup](screenshots/mockups/pbi_mock_04_regional.png)
+
+*Design mockup rendered from synthetic sample data; real screenshots to be added after building in Power BI and Tableau.*
+
+**Power BI page 5 - Forecast detail**
+
+![Power BI page 5 - Forecast detail - design mockup](screenshots/mockups/pbi_mock_05_forecast_methods.png)
+
+*Design mockup rendered from synthetic sample data; real screenshots to be added after building in Power BI and Tableau.*
+
+**Tableau - Executive Overview dashboard**
+
+![Tableau - Executive Overview dashboard - design mockup](screenshots/mockups/tableau_mock_executive_overview.png)
+
+*Design mockup rendered from synthetic sample data; real screenshots to be added after building in Power BI and Tableau.*
+
 ## KPIs
 
 | KPI | Definition |
