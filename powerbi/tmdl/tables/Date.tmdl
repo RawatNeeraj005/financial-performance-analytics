@@ -1,0 +1,75 @@
+table Date
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column full_date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: full_date
+
+	column year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: year
+
+	column quarter
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column month
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: month
+
+	column month_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month
+
+	column year_month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: year_month
+		sortByColumn: month_seq
+
+	column month_seq
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: month_seq
+
+	column month_start
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: month_start
+
+	/// TRUE for dates up to the last order date; used to stop PY/YTD measures running past actuals
+	column DateWithSales = 'Date'[date_key] <= MAX ( Sales[order_date_key] )
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_date.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"date_key", Int64.Type}, {"full_date", type date}, {"year", Int64.Type},
+				        {"quarter", Int64.Type}, {"month", Int64.Type}, {"month_name", type text},
+				        {"year_month", type text}, {"month_seq", Int64.Type}, {"month_start", type date},
+				        {"day_of_week", Int64.Type}, {"is_weekend", Int64.Type}})
+				in
+				    Typed

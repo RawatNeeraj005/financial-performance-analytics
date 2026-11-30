@@ -1,0 +1,31 @@
+relationship Sales_OrderDate
+	fromColumn: Sales.order_date_key
+	toColumn: Date.date_key
+
+relationship Sales_Product
+	fromColumn: Sales.product_key
+	toColumn: Product.product_key
+
+relationship Sales_Territory
+	fromColumn: Sales.territory_key
+	toColumn: Territory.territory_key
+
+relationship Sales_Customer
+	fromColumn: Sales.customer_key
+	toColumn: Customer.customer_key
+
+relationship Returns_ReturnDate
+	fromColumn: Returns.return_date_key
+	toColumn: Date.date_key
+
+relationship Returns_Product
+	fromColumn: Returns.product_key
+	toColumn: Product.product_key
+
+relationship Returns_Territory
+	fromColumn: Returns.territory_key
+	toColumn: Territory.territory_key
+
+relationship Forecast_Month
+	fromColumn: Forecast.month_start
+	toColumn: Date.full_date

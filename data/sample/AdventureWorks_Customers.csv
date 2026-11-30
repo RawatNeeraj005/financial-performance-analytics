@@ -1,0 +1,151 @@
+CustomerKey,Prefix,FirstName,LastName,BirthDate,MaritalStatus,Gender,EmailAddress,AnnualIncome,TotalChildren,EducationLevel,Occupation,HomeOwner
+11000,MR.,Customer,C11000,1/19/1969,S,M,customer11000@example.com,"$30,000",4,Bachelors,Management,Y
+11001,MR.,Customer,C11001,7/10/1985,M,M,customer11001@example.com,"$90,000",3,Bachelors,Skilled Manual,Y
+11002,MRS.,Customer,C11002,6/8/1989,M,M,customer11002@example.com,"$60,000",5,Bachelors,Manual,N
+11003,MR.,Customer,C11003,6/12/1944,M,M,customer11003@example.com,"$70,000",3,Partial College,Manual,Y
+11004,MRS.,Customer,C11004,3/21/1991,M,M,customer11004@example.com,"$150,000",4,Partial College,Management,Y
+11005,MS.,Customer,C11005,2/20/1989,M,M,customer11005@example.com,"$150,000",1,Graduate Degree,Manual,N
+11006,MRS.,Customer,C11006,3/7/1968,S,F,customer11006@example.com,"$70,000",1,Partial College,Skilled Manual,Y
+11007,MRS.,Customer,C11007,7/14/1991,S,F,customer11007@example.com,"$100,000",2,Bachelors,Professional,N
+11008,MRS.,Customer,C11008,10/19/1954,M,F,customer11008@example.com,"$90,000",0,Bachelors,Manual,N
+11009,MS.,Customer,C11009,7/7/1970,S,F,customer11009@example.com,"$150,000",3,Bachelors,Professional,N
+11010,MS.,Customer,C11010,7/14/1982,M,M,customer11010@example.com,"$70,000",5,Graduate Degree,Management,N
+11011,MR.,Customer,C11011,2/17/1971,S,F,customer11011@example.com,"$40,000",4,Bachelors,Clerical,Y
+11012,MRS.,Customer,C11012,7/30/1959,M,M,customer11012@example.com,"$90,000",3,Graduate Degree,Professional,Y
+11013,MRS.,Customer,C11013,4/18/1980,S,M,customer11013@example.com,"$90,000",4,High School,Clerical,N
+11014,MR.,Customer,C11014,2/17/1974,M,M,customer11014@example.com,"$40,000",1,Partial College,Skilled Manual,Y
+11015,MS.,Customer,C11015,7/5/1983,M,F,customer11015@example.com,"$70,000",0,Partial College,Clerical,N
+11016,MS.,Customer,C11016,9/16/1994,S,M,customer11016@example.com,"$130,000",4,Bachelors,Clerical,N
+11017,MRS.,Customer,C11017,9/17/1975,S,M,customer11017@example.com,"$100,000",5,Graduate Degree,Professional,Y
+11018,MR.,Customer,C11018,1/15/1946,S,M,customer11018@example.com,"$30,000",2,Bachelors,Professional,Y
+11019,MR.,Customer,C11019,11/6/1990,M,F,customer11019@example.com,"$150,000",0,Bachelors,Skilled Manual,N
+11020,MS.,Customer,C11020,4/29/1953,S,F,customer11020@example.com,"$150,000",2,Graduate Degree,Professional,Y
+11021,MRS.,Customer,C11021,10/15/1983,S,F,customer11021@example.com,"$70,000",0,Partial College,Professional,N
+11022,MRS.,Customer,C11022,10/2/1963,M,M,customer11022@example.com,"$60,000",4,High School,Skilled Manual,Y
+11023,MRS.,Customer,C11023,5/19/1987,M,F,customer11023@example.com,"$130,000",2,Partial College,Management,Y
+11024,MS.,Customer,C11024,10/12/1987,S,M,customer11024@example.com,"$150,000",1,Partial College,Clerical,Y
+11025,MS.,Customer,C11025,12/7/1957,S,F,customer11025@example.com,"$10,000",0,High School,Clerical,N
+11026,MS.,Customer,C11026,5/16/1957,S,F,customer11026@example.com,"$80,000",2,Bachelors,Skilled Manual,Y
+11027,MRS.,Customer,C11027,5/8/1960,M,F,customer11027@example.com,"$60,000",3,Bachelors,Clerical,N
+11028,MR.,Customer,C11028,9/12/1997,M,F,customer11028@example.com,"$60,000",3,Partial College,Clerical,N
+11029,MS.,Customer,C11029,10/13/1947,S,F,customer11029@example.com,"$90,000",5,Bachelors,Skilled Manual,Y
+11030,MR.,Customer,C11030,5/25/1951,M,F,customer11030@example.com,"$40,000",4,Graduate Degree,Management,Y
+11031,MS.,Customer,C11031,3/22/1989,M,M,customer11031@example.com,"$10,000",5,Bachelors,Manual,Y
+11032,MR.,Customer,C11032,12/2/1978,M,M,customer11032@example.com,"$70,000",1,High School,Manual,Y
+11033,MRS.,Customer,C11033,8/11/1992,S,F,customer11033@example.com,"$40,000",0,High School,Clerical,N
+11034,MR.,Customer,C11034,1/2/1985,M,M,customer11034@example.com,"$100,000",1,Bachelors,Skilled Manual,Y
+11035,MRS.,Customer,C11035,9/12/1952,M,M,customer11035@example.com,"$80,000",5,Graduate Degree,Professional,Y
+11036,MR.,Customer,C11036,4/17/1962,S,M,customer11036@example.com,"$30,000",4,Graduate Degree,Manual,Y
+11037,MRS.,Customer,C11037,9/7/1945,S,M,customer11037@example.com,"$70,000",3,Graduate Degree,Manual,Y
+11038,MRS.,Customer,C11038,12/9/1986,M,F,customer11038@example.com,"$40,000",3,Bachelors,Clerical,N
+11039,MR.,Customer,C11039,5/7/1968,M,F,customer11039@example.com,"$30,000",1,High School,Professional,Y
+11040,MS.,Customer,C11040,9/22/1997,S,M,customer11040@example.com,"$70,000",1,Graduate Degree,Skilled Manual,Y
+11041,MRS.,Customer,C11041,9/24/1975,M,M,customer11041@example.com,"$40,000",5,Graduate Degree,Manual,N
+11042,MRS.,Customer,C11042,6/4/1970,M,F,customer11042@example.com,"$80,000",0,High School,Professional,N
+11043,MRS.,Customer,C11043,9/15/1989,S,M,customer11043@example.com,"$90,000",2,High School,Manual,Y
+11044,MR.,Customer,C11044,2/14/1950,M,M,customer11044@example.com,"$70,000",2,Bachelors,Skilled Manual,N
+11045,MRS.,Customer,C11045,8/16/1951,S,F,customer11045@example.com,"$40,000",4,Graduate Degree,Management,Y
+11046,MR.,Customer,C11046,1/13/1965,M,F,customer11046@example.com,"$30,000",2,Bachelors,Professional,N
+11047,MS.,Customer,C11047,7/7/1947,M,M,customer11047@example.com,"$70,000",0,Graduate Degree,Professional,N
+11048,MRS.,Customer,C11048,8/13/1989,S,M,customer11048@example.com,"$10,000",4,Partial College,Professional,Y
+11049,MR.,Customer,C11049,6/30/1963,M,M,customer11049@example.com,"$70,000",5,High School,Manual,Y
+11050,MRS.,Customer,C11050,1/5/1966,M,F,customer11050@example.com,"$80,000",0,High School,Professional,Y
+11051,MS.,Customer,C11051,8/27/1941,M,F,customer11051@example.com,"$60,000",3,Bachelors,Clerical,N
+11052,MRS.,Customer,C11052,12/22/1988,S,M,customer11052@example.com,"$60,000",2,Partial College,Skilled Manual,N
+11053,MR.,Customer,C11053,3/7/1971,M,M,customer11053@example.com,"$30,000",5,High School,Clerical,Y
+11054,MR.,Customer,C11054,12/20/1944,S,F,customer11054@example.com,"$150,000",1,High School,Professional,N
+11055,MR.,Customer,C11055,8/17/1956,S,F,customer11055@example.com,"$10,000",2,High School,Management,N
+11056,MR.,Customer,C11056,12/6/1961,S,M,customer11056@example.com,"$80,000",1,Bachelors,Management,N
+11057,MRS.,Customer,C11057,7/11/1947,S,M,customer11057@example.com,"$60,000",4,Bachelors,Professional,N
+11058,MR.,Customer,C11058,1/20/1948,S,M,customer11058@example.com,"$90,000",0,High School,Management,Y
+11059,MS.,Customer,C11059,7/31/1947,M,F,customer11059@example.com,"$80,000",5,Graduate Degree,Skilled Manual,N
+11060,MS.,Customer,C11060,7/4/1995,M,M,customer11060@example.com,"$130,000",5,Graduate Degree,Manual,Y
+11061,MS.,Customer,C11061,12/27/1986,M,M,customer11061@example.com,"$30,000",0,Bachelors,Skilled Manual,N
+11062,MRS.,Customer,C11062,5/30/1949,S,M,customer11062@example.com,"$10,000",5,Partial College,Clerical,N
+11063,MRS.,Customer,C11063,4/18/1940,M,M,customer11063@example.com,"$130,000",0,Graduate Degree,Management,Y
+11064,MR.,Customer,C11064,10/28/1963,M,M,customer11064@example.com,"$100,000",3,Graduate Degree,Professional,N
+11065,MR.,Customer,C11065,10/10/1965,M,M,customer11065@example.com,"$150,000",1,High School,Management,N
+11066,MS.,Customer,C11066,9/22/1995,M,M,customer11066@example.com,"$100,000",0,Graduate Degree,Management,Y
+11067,MS.,Customer,C11067,7/13/1959,S,F,customer11067@example.com,"$130,000",2,Graduate Degree,Clerical,N
+11068,MS.,Customer,C11068,8/19/1950,M,F,customer11068@example.com,"$30,000",3,Bachelors,Management,N
+11069,MS.,Customer,C11069,11/10/1946,S,F,customer11069@example.com,"$90,000",1,Partial College,Professional,Y
+11070,MS.,Customer,C11070,9/18/1952,S,F,customer11070@example.com,"$40,000",4,High School,Professional,N
+11071,MRS.,Customer,C11071,10/3/1960,S,F,customer11071@example.com,"$10,000",1,Bachelors,Clerical,N
+11072,MRS.,Customer,C11072,5/15/1976,M,F,customer11072@example.com,"$80,000",3,High School,Professional,N
+11073,MRS.,Customer,C11073,2/27/1940,S,F,customer11073@example.com,"$30,000",1,Bachelors,Management,N
+11074,MR.,Customer,C11074,5/23/1973,S,F,customer11074@example.com,"$150,000",0,High School,Clerical,N
+11075,MRS.,Customer,C11075,4/30/1944,M,M,customer11075@example.com,"$70,000",5,Partial College,Skilled Manual,N
+11076,MS.,Customer,C11076,2/19/1979,S,M,customer11076@example.com,"$80,000",3,Bachelors,Clerical,Y
+11077,MR.,Customer,C11077,3/25/1947,S,F,customer11077@example.com,"$150,000",1,High School,Clerical,Y
+11078,MR.,Customer,C11078,5/8/1989,M,F,customer11078@example.com,"$90,000",2,High School,Management,N
+11079,MRS.,Customer,C11079,5/5/1963,M,F,customer11079@example.com,"$100,000",4,Graduate Degree,Professional,Y
+11080,MR.,Customer,C11080,9/14/1997,M,M,customer11080@example.com,"$130,000",3,Partial College,Clerical,N
+11081,MRS.,Customer,C11081,5/14/1980,M,M,customer11081@example.com,"$60,000",0,Partial College,Management,Y
+11082,MR.,Customer,C11082,8/23/1968,S,F,customer11082@example.com,"$150,000",1,Bachelors,Clerical,N
+11083,MS.,Customer,C11083,2/17/1977,M,F,customer11083@example.com,"$70,000",2,Bachelors,Clerical,N
+11084,MRS.,Customer,C11084,7/10/1991,M,M,customer11084@example.com,"$30,000",2,Partial College,Clerical,N
+11085,MRS.,Customer,C11085,12/8/1997,S,F,customer11085@example.com,"$10,000",1,Bachelors,Clerical,N
+11086,MRS.,Customer,C11086,9/4/1992,M,M,customer11086@example.com,"$90,000",4,Graduate Degree,Clerical,Y
+11087,MR.,Customer,C11087,10/13/1949,M,M,customer11087@example.com,"$130,000",5,Bachelors,Clerical,Y
+11088,MR.,Customer,C11088,6/23/1989,M,M,customer11088@example.com,"$60,000",4,Bachelors,Management,Y
+11089,MRS.,Customer,C11089,3/15/1996,S,M,customer11089@example.com,"$30,000",0,High School,Manual,Y
+11090,MRS.,Customer,C11090,10/25/1974,M,M,customer11090@example.com,"$10,000",4,High School,Clerical,N
+11091,MS.,Customer,C11091,5/19/1968,M,F,customer11091@example.com,"$130,000",1,Partial College,Professional,N
+11092,MR.,Customer,C11092,7/30/1967,M,M,customer11092@example.com,"$100,000",5,Graduate Degree,Professional,N
+11093,MS.,Customer,C11093,6/9/1960,S,F,customer11093@example.com,"$60,000",3,Bachelors,Management,N
+11094,MS.,Customer,C11094,7/3/1972,S,M,customer11094@example.com,"$10,000",2,Bachelors,Skilled Manual,N
+11095,MRS.,Customer,C11095,12/24/1957,M,M,customer11095@example.com,"$100,000",1,High School,Management,Y
+11096,MRS.,Customer,C11096,12/12/1995,M,M,customer11096@example.com,"$100,000",3,Bachelors,Manual,Y
+11097,MR.,Customer,C11097,4/19/1975,M,M,customer11097@example.com,"$150,000",1,Graduate Degree,Professional,Y
+11098,MRS.,Customer,C11098,7/7/1956,S,F,customer11098@example.com,"$30,000",0,Partial College,Management,Y
+11099,MS.,Customer,C11099,8/22/1956,S,M,customer11099@example.com,"$70,000",5,Graduate Degree,Management,N
+11100,MR.,Customer,C11100,9/10/1979,M,M,customer11100@example.com,"$30,000",2,Bachelors,Management,N
+11101,MS.,Customer,C11101,2/5/1951,M,F,customer11101@example.com,"$80,000",2,Graduate Degree,Professional,Y
+11102,MR.,Customer,C11102,6/23/1982,S,F,customer11102@example.com,"$60,000",2,High School,Clerical,Y
+11103,MRS.,Customer,C11103,9/1/1996,M,F,customer11103@example.com,"$10,000",3,Bachelors,Clerical,Y
+11104,MRS.,Customer,C11104,7/24/1945,M,M,customer11104@example.com,"$150,000",2,High School,Management,N
+11105,MR.,Customer,C11105,5/9/1995,S,F,customer11105@example.com,"$70,000",2,Bachelors,Manual,Y
+11106,MR.,Customer,C11106,3/5/1942,M,F,customer11106@example.com,"$100,000",3,High School,Clerical,N
+11107,MRS.,Customer,C11107,11/27/1951,M,M,customer11107@example.com,"$70,000",5,Partial College,Manual,Y
+11108,MRS.,Customer,C11108,5/29/1969,S,F,customer11108@example.com,"$150,000",0,Partial College,Clerical,Y
+11109,MRS.,Customer,C11109,3/9/1962,M,M,customer11109@example.com,"$100,000",4,High School,Skilled Manual,N
+11110,MR.,Customer,C11110,6/9/1949,S,M,customer11110@example.com,"$60,000",0,Graduate Degree,Clerical,N
+11111,MR.,Customer,C11111,7/16/1955,M,F,customer11111@example.com,"$100,000",4,Partial College,Manual,Y
+11112,MRS.,Customer,C11112,5/15/1966,S,F,customer11112@example.com,"$80,000",2,High School,Skilled Manual,N
+11113,MR.,Customer,C11113,3/13/1962,M,M,customer11113@example.com,"$40,000",2,Partial College,Management,Y
+11114,MRS.,Customer,C11114,7/14/1975,M,M,customer11114@example.com,"$30,000",5,Graduate Degree,Professional,Y
+11115,MRS.,Customer,C11115,5/27/1940,M,F,customer11115@example.com,"$80,000",0,High School,Skilled Manual,Y
+11116,MR.,Customer,C11116,7/9/1944,M,M,customer11116@example.com,"$80,000",4,Partial College,Clerical,N
+11117,MR.,Customer,C11117,7/26/1940,S,M,customer11117@example.com,"$10,000",2,High School,Skilled Manual,Y
+11118,MRS.,Customer,C11118,4/19/1958,M,M,customer11118@example.com,"$10,000",2,Graduate Degree,Management,Y
+11119,MRS.,Customer,C11119,9/18/1995,M,M,customer11119@example.com,"$10,000",3,Graduate Degree,Professional,N
+11120,MRS.,Customer,C11120,2/4/1949,M,M,customer11120@example.com,"$40,000",3,High School,Clerical,N
+11121,MRS.,Customer,C11121,8/6/1967,M,F,customer11121@example.com,"$150,000",2,Graduate Degree,Clerical,Y
+11122,MS.,Customer,C11122,8/20/1972,M,F,customer11122@example.com,"$90,000",1,Bachelors,Clerical,Y
+11123,MR.,Customer,C11123,1/6/1978,M,F,customer11123@example.com,"$150,000",2,Graduate Degree,Skilled Manual,Y
+11124,MR.,Customer,C11124,5/1/1941,M,F,customer11124@example.com,"$30,000",4,High School,Manual,Y
+11125,MRS.,Customer,C11125,2/1/1953,S,M,customer11125@example.com,"$130,000",1,Bachelors,Professional,N
+11126,MR.,Customer,C11126,1/3/1984,S,M,customer11126@example.com,"$10,000",3,High School,Professional,N
+11127,MS.,Customer,C11127,9/28/1947,M,M,customer11127@example.com,"$150,000",3,Partial College,Clerical,Y
+11128,MR.,Customer,C11128,9/22/1990,M,F,customer11128@example.com,"$130,000",1,Graduate Degree,Management,Y
+11129,MR.,Customer,C11129,5/29/1953,M,M,customer11129@example.com,"$130,000",5,Bachelors,Management,Y
+11130,MS.,Customer,C11130,12/22/1974,S,F,customer11130@example.com,"$90,000",2,Partial College,Clerical,N
+11131,MRS.,Customer,C11131,12/18/1972,S,M,customer11131@example.com,"$10,000",0,Graduate Degree,Clerical,Y
+11132,MS.,Customer,C11132,2/1/1980,S,M,customer11132@example.com,"$100,000",3,Bachelors,Professional,Y
+11133,MRS.,Customer,C11133,3/2/1972,S,M,customer11133@example.com,"$100,000",4,Bachelors,Professional,Y
+11134,MS.,Customer,C11134,5/18/1947,S,M,customer11134@example.com,"$10,000",4,Graduate Degree,Skilled Manual,Y
+11135,MS.,Customer,C11135,12/15/1945,M,M,customer11135@example.com,"$40,000",3,High School,Skilled Manual,Y
+11136,MRS.,Customer,C11136,11/16/1945,S,M,customer11136@example.com,"$80,000",4,High School,Clerical,Y
+11137,MS.,Customer,C11137,10/20/1962,S,M,customer11137@example.com,"$150,000",2,Partial College,Management,N
+11138,MR.,Customer,C11138,4/21/1943,M,F,customer11138@example.com,"$40,000",5,High School,Management,N
+11139,MRS.,Customer,C11139,2/20/1955,M,M,customer11139@example.com,"$80,000",3,Bachelors,Management,N
+11140,MRS.,Customer,C11140,4/29/1973,S,F,customer11140@example.com,"$150,000",1,High School,Management,Y
+11141,MR.,Customer,C11141,9/5/1979,M,M,customer11141@example.com,"$70,000",4,High School,Management,N
+11142,MS.,Customer,C11142,2/28/1940,M,M,customer11142@example.com,"$40,000",2,Graduate Degree,Clerical,N
+11143,MR.,Customer,C11143,4/14/1944,S,M,customer11143@example.com,"$150,000",5,Bachelors,Professional,Y
+11144,MS.,Customer,C11144,3/26/1940,S,F,customer11144@example.com,"$30,000",4,High School,Manual,Y
+11145,MS.,Customer,C11145,1/26/1977,S,M,customer11145@example.com,"$60,000",2,Graduate Degree,Skilled Manual,Y
+11146,MR.,Customer,C11146,4/7/1941,M,F,customer11146@example.com,"$30,000",0,Partial College,Management,N
+11147,MR.,Customer,C11147,9/15/1963,M,F,customer11147@example.com,"$150,000",5,Graduate Degree,Manual,N
+11148,MR.,Customer,C11148,4/17/1962,M,M,customer11148@example.com,"$10,000",4,Bachelors,Clerical,Y
+11149,MR.,Customer,C11149,4/27/1961,M,M,customer11149@example.com,"$10,000",4,Partial College,Skilled Manual,N

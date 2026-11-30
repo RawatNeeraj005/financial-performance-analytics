@@ -1,0 +1,3 @@
+expression DataFolder = "C:\path\to\financial-performance-analytics\data\output\gold\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	queryGroup: Parameters
+	annotation PBI_ResultType = Text

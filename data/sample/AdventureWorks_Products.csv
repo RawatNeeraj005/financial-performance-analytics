@@ -1,0 +1,26 @@
+ProductKey,ProductSubcategoryKey,ProductSKU,ProductName,ModelName,ProductDescription,ProductColor,ProductSize,ProductStyle,ProductCost,ProductPrice
+310,2,BK-R93R-62,"Road-150 Red, 62",Road-150,Synthetic description for Road-150,Red,62,U,2171.2900,3578.2700
+311,2,BK-R93R-44,"Road-150 Red, 44",Road-150,Synthetic description for Road-150,Red,44,U,2171.2900,3578.2700
+320,2,BK-R50B-58,"Road-650 Black, 58",Road-650,Synthetic description for Road-650,Black,58,U,486.7100,782.9900
+321,2,BK-R50R-52,"Road-650 Red, 52",Road-650,Synthetic description for Road-650,Red,52,U,486.7100,782.9900
+330,2,BK-R64Y-48,"Road-550-W Yellow, 48",Road-550-W,Synthetic description for Road-550-W,Yellow,48,W,713.0800,1120.4900
+340,1,BK-M82B-44,"Mountain-100 Black, 44",Mountain-100,Synthetic description for Mountain-100,Black,44,U,1898.0900,3374.9900
+341,1,BK-M82S-38,"Mountain-100 Silver, 38",Mountain-100,Synthetic description for Mountain-100,Silver,38,U,1912.1500,3399.9900
+350,1,BK-M68B-42,"Mountain-200 Black, 42",Mountain-200,Synthetic description for Mountain-200,Black,42,U,1251.9800,2294.9900
+351,1,BK-M68S-38,"Mountain-200 Silver, 38",Mountain-200,Synthetic description for Mountain-200,Silver,38,U,1265.6200,2319.9900
+360,1,BK-M18B-44,"Mountain-500 Black, 44",Mountain-500,Synthetic description for Mountain-500,Black,44,U,294.5800,539.9900
+370,3,BK-T79Y-46,"Touring-1000 Yellow, 46",Touring-1000,Synthetic description for Touring-1000,Yellow,46,U,1481.9400,2384.0700
+371,3,BK-T79U-50,"Touring-1000 Blue, 50",Touring-1000,Synthetic description for Touring-1000,Blue,50,U,1481.9400,2384.0700
+380,3,BK-T18U-54,"Touring-3000 Blue, 54",Touring-3000,Synthetic description for Touring-3000,Blue,54,U,461.4400,742.3500
+400,4,HB-T928,HL Touring Handlebars,HL Touring Handlebars,Synthetic description for HL Touring Handlebars,NA,NA,NA,40.6600,91.5700
+410,5,LJ-0192-M,"Long-Sleeve Logo Jersey, M",Long-Sleeve Logo Jersey,Synthetic description for Long-Sleeve Logo Jersey,Multi,M,U,38.4900,49.9900
+411,5,SJ-0194-L,"Short-Sleeve Classic Jersey, L",Short-Sleeve Classic Jersey,Synthetic description for Short-Sleeve Classic Jersey,Yellow,L,U,41.5700,53.9900
+420,6,SH-M897-M,"Women's Mountain Shorts, M",Women's Mountain Shorts,Synthetic description for Women's Mountain Shorts,Black,M,W,26.1800,69.9900
+430,7,GL-H102-L,"Half-Finger Gloves, L",Half-Finger Gloves,Synthetic description for Half-Finger Gloves,Black,L,U,9.1600,24.4900
+440,8,CA-1098,AWC Logo Cap,Cycling Cap,Synthetic description for Cycling Cap,Multi,NA,U,6.9200,8.9900
+450,9,HL-U509-R,"Sport-100 Helmet, Red",Sport-100,Synthetic description for Sport-100,Red,NA,NA,13.0900,34.9900
+451,9,HL-U509-B,"Sport-100 Helmet, Black",Sport-100,Synthetic description for Sport-100,Black,NA,NA,13.0900,34.9900
+460,10,TT-M928,Mountain Tire Tube,Mountain Tire Tube,Synthetic description for Mountain Tire Tube,NA,NA,NA,1.8700,4.9900
+461,10,TI-M823,HL Mountain Tire,HL Mountain Tire,Synthetic description for HL Mountain Tire,NA,NA,NA,13.0900,34.9900
+470,11,WB-H098,Water Bottle - 30 oz.,Water Bottle,Synthetic description for Water Bottle,NA,NA,NA,1.8700,4.9900
+471,11,BC-M005,Mountain Bottle Cage,Mountain Bottle Cage,Synthetic description for Mountain Bottle Cage,NA,NA,NA,3.7400,9.9900

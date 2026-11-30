@@ -1,0 +1,97 @@
+table Sales
+
+	measure 'Gross Revenue' = SUM ( Sales[gross_revenue] )
+		formatString: \$#,0
+		displayFolder: P&L
+
+	measure Revenue = [Gross Revenue] - [Returns Value]
+		formatString: \$#,0
+		displayFolder: P&L
+		/// KPI Revenue = net of returns at list price
+
+	measure 'Gross Profit' = [Revenue] - [COGS]
+		formatString: \$#,0
+		displayFolder: P&L
+
+	measure 'Gross Margin %' = DIVIDE ( [Gross Profit], [Revenue] )
+		formatString: 0.0%
+		displayFolder: P&L
+
+	measure 'Operating Profit' = [Gross Profit] - [Opex (Assumed)]
+		formatString: \$#,0
+		displayFolder: P&L
+		/// Opex is an explicit assumption - see Assumptions table
+
+	measure Orders = DISTINCTCOUNTNOBLANK ( Sales[order_number] )
+		formatString: #,0
+		displayFolder: Volume
+
+	column order_date_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: order_date_key
+
+	column product_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column customer_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column territory_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: territory_key
+
+	column order_number
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_number
+
+	column order_line_item
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: order_line_item
+
+	column order_quantity
+		dataType: int64
+		isHidden
+		sourceColumn: order_quantity
+
+	column gross_revenue
+		dataType: decimal
+		isHidden
+		sourceColumn: gross_revenue
+
+	column cogs
+		dataType: decimal
+		isHidden
+		sourceColumn: cogs
+
+	column gross_profit
+		dataType: decimal
+		isHidden
+		sourceColumn: gross_profit
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_sales.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"order_date_key", Int64.Type}, {"product_key", Int64.Type}, {"customer_key", Int64.Type},
+				        {"territory_key", Int64.Type}, {"order_number", type text}, {"order_line_item", Int64.Type},
+				        {"order_quantity", Int64.Type}, {"unit_price", Currency.Type}, {"unit_cost", Currency.Type},
+				        {"gross_revenue", Currency.Type}, {"cogs", Currency.Type}, {"gross_profit", Currency.Type},
+				        {"stock_age_days", Int64.Type}}),
+				    Selected = Table.RemoveColumns(Typed, {"unit_price", "unit_cost", "stock_age_days"})
+				in
+				    Selected

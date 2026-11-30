@@ -1,0 +1,183 @@
+// =============================================================================
+// Financial & Operational Performance - Power BI measures
+// Model (see DataModel.md):
+//   Sales    = fact_sales     -> 'Date'[date_key] via order_date_key, Product, Territory, Customer
+//   Returns  = fact_returns   -> 'Date'[date_key] via return_date_key, Product, Territory
+//   Forecast = vw_revenue_forecast -> 'Date'[full_date] via month_start
+//   'Date' marked as date table on 'Date'[full_date]; calculated column 'Date'[DateWithSales] (see TMDL)
+//   What-if parameters: 'Opex Fixed Monthly'[Value], 'Opex Variable %'[Value]
+// Definitions match sql/03_pnl_views.sql. Not executed here (no Power BI engine in this repo);
+// expected values on the synthetic sample are listed in DataModel.md for checking a build.
+// =============================================================================
+
+// ---------- Folder: P&L ----------
+Gross Revenue = SUM ( Sales[gross_revenue] )
+
+Returns Value = SUM ( Returns[return_value] )
+
+Revenue =                                     // KPI "Revenue" = net of returns
+[Gross Revenue] - [Returns Value]
+
+COGS =
+SUM ( Sales[cogs] )
+    - SELECTEDVALUE ( 'Assumptions'[Returned Goods Restocked], 0 ) * SUM ( Returns[return_cost] )
+
+Gross Profit = [Revenue] - [COGS]
+
+Gross Margin % = DIVIDE ( [Gross Profit], [Revenue] )
+
+// Months with actuals inside the current filter context (drives the fixed-opex line)
+Months In Scope =
+VAR _firstKey = CALCULATE ( MIN ( Sales[order_date_key] ), REMOVEFILTERS () )
+VAR _lastKey  = CALCULATE ( MAX ( Sales[order_date_key] ), REMOVEFILTERS () )
+RETURN
+    CALCULATE (
+        DISTINCTCOUNT ( 'Date'[year_month] ),
+        KEEPFILTERS ( 'Date'[date_key] >= _firstKey && 'Date'[date_key] <= _lastKey )
+    )
+
+// ASSUMPTION: dataset has no operating expenses. Opex = fixed per month + variable % of Revenue.
+// Defaults (2,500 / 10%) are sized for the synthetic sample - see BusinessRequirements.md.
+Opex (Assumed) =
+[Months In Scope] * SELECTEDVALUE ( 'Opex Fixed Monthly'[Value], 2500 )
+    + [Revenue] * SELECTEDVALUE ( 'Opex Variable %'[Value], 0.10 )
+
+Operating Profit = [Gross Profit] - [Opex (Assumed)]
+
+Operating Margin % = DIVIDE ( [Operating Profit], [Revenue] )
+
+Return Rate (Value) = DIVIDE ( [Returns Value], [Gross Revenue] )
+
+Return Rate (Units) = DIVIDE ( SUM ( Returns[return_quantity] ), SUM ( Sales[order_quantity] ) )
+
+// ---------- Folder: Volume ----------
+Orders = DISTINCTCOUNTNOBLANK ( Sales[order_number] )   // NOBLANK: a blank order number must not count as an order
+
+Units Sold = SUM ( Sales[order_quantity] )
+
+Average Order Value = DIVIDE ( [Gross Revenue], [Orders] )
+
+Active Customers = DISTINCTCOUNTNOBLANK ( Sales[customer_key] )
+
+// ---------- Folder: Time intelligence ----------
+// Pattern: hide PY/YTD values for dates after the last sale so a partial year is compared
+// like-for-like (Jan-Jun 2017 vs Jan-Jun 2016), not against a full prior year.
+Show Value For Dates =
+VAR _lastWithData = CALCULATE ( MAX ( 'Date'[full_date] ), REMOVEFILTERS (), 'Date'[DateWithSales] = TRUE () )
+RETURN MIN ( 'Date'[full_date] ) <= _lastWithData
+
+Revenue PY =
+IF (
+    [Show Value For Dates],
+    CALCULATE (
+        [Revenue],
+        CALCULATETABLE ( DATEADD ( 'Date'[full_date], -1, YEAR ), 'Date'[DateWithSales] = TRUE () )
+    )
+)
+
+Revenue YoY = IF ( NOT ISBLANK ( [Revenue PY] ), [Revenue] - [Revenue PY] )
+
+Revenue YoY % = DIVIDE ( [Revenue YoY], [Revenue PY] )
+
+Revenue YTD =
+IF ( [Show Value For Dates], CALCULATE ( [Revenue], DATESYTD ( 'Date'[full_date] ) ) )
+
+Revenue PYTD (Like-for-like) =
+IF (
+    [Show Value For Dates],
+    CALCULATE (
+        [Revenue YTD],
+        CALCULATETABLE ( DATEADD ( 'Date'[full_date], -1, YEAR ), 'Date'[DateWithSales] = TRUE () )
+    )
+)
+
+Revenue YTD YoY % = DIVIDE ( [Revenue YTD] - [Revenue PYTD (Like-for-like)], [Revenue PYTD (Like-for-like)] )
+
+Gross Profit PY =
+IF (
+    [Show Value For Dates],
+    CALCULATE (
+        [Gross Profit],
+        CALCULATETABLE ( DATEADD ( 'Date'[full_date], -1, YEAR ), 'Date'[DateWithSales] = TRUE () )
+    )
+)
+
+Gross Profit YoY % = DIVIDE ( [Gross Profit] - [Gross Profit PY], [Gross Profit PY] )
+
+Gross Margin % PY = DIVIDE ( [Gross Profit PY], [Revenue PY] )
+
+Gross Margin YoY (pp) =
+IF ( NOT ISBLANK ( [Gross Margin % PY] ), ( [Gross Margin %] - [Gross Margin % PY] ) * 100 )
+
+Revenue 3M Moving Avg =
+VAR _window = DATESINPERIOD ( 'Date'[full_date], MAX ( 'Date'[full_date] ), -3, MONTH )
+RETURN
+    IF (
+        [Show Value For Dates],
+        CALCULATE ( AVERAGEX ( VALUES ( 'Date'[year_month] ), [Revenue] ), _window )
+    )
+
+Revenue Rolling 12M =
+IF (
+    [Show Value For Dates],
+    CALCULATE ( [Revenue], DATESINPERIOD ( 'Date'[full_date], MAX ( 'Date'[full_date] ), -12, MONTH ) )
+)
+
+// ---------- Folder: Forecast ----------
+// Option A - read the SQL baseline (single source of truth, same numbers as vw_revenue_forecast)
+Forecast Revenue (Linear Trend) = SUM ( Forecast[forecast_linear_trend] )
+
+Forecast Revenue (Trend x Seasonal) = SUM ( Forecast[forecast_trend_seasonal] )
+
+Forecast Lower 95% = SUM ( Forecast[trend_lower_95_approx] )
+
+Forecast Upper 95% = SUM ( Forecast[trend_upper_95_approx] )
+
+// Option B - DAX-native linear trend over monthly actuals (LINESTX), for any month on the axis.
+// Same least-squares line as the SQL view (x offset differs, line is identical).
+Revenue Trend (DAX) =
+VAR _hist =
+    CALCULATETABLE (
+        ADDCOLUMNS ( VALUES ( 'Date'[month_seq] ), "@rev", [Revenue] ),
+        REMOVEFILTERS ( 'Date' ),
+        'Date'[DateWithSales] = TRUE ()
+    )
+VAR _fit       = LINESTX ( _hist, [@rev], 'Date'[month_seq] )
+VAR _slope     = MAXX ( _fit, [Slope1] )
+VAR _intercept = MAXX ( _fit, [Intercept] )
+RETURN
+    IF ( HASONEVALUE ( 'Date'[year_month] ), _intercept + _slope * MAX ( 'Date'[month_seq] ) )
+
+// One continuous line for the chart: actuals where they exist, forecast afterwards
+Revenue Actual or Forecast =
+IF ( [Show Value For Dates], [Revenue], [Forecast Revenue (Linear Trend)] )
+
+Forecast Full Year Revenue =                      // actual YTD + forecast for the rest of the year
+VAR _yr = MAX ( 'Date'[year] )
+RETURN
+    CALCULATE ( [Revenue], 'Date'[year] = _yr, REMOVEFILTERS ( 'Date' ) )
+        + CALCULATE ( [Forecast Revenue (Linear Trend)], 'Date'[year] = _yr, REMOVEFILTERS ( 'Date' ) )
+
+// ---------- Folder: Product & Region ----------
+Product GP Rank =
+IF (
+    HASONEVALUE ( Product[product_name] ),
+    RANKX ( ALLSELECTED ( Product[product_name] ), [Gross Profit], , DESC, DENSE )
+)
+
+Revenue Share of Selection =
+DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALLSELECTED ( Territory ) ) )
+
+Category Revenue Mix % =
+DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALLSELECTED ( Product[category] ) ) )
+
+Region vs Company Margin (pp) =
+( [Gross Margin %] - CALCULATE ( [Gross Margin %], REMOVEFILTERS ( Territory ) ) ) * 100
+
+// Pareto: cumulative revenue share by product (for the ABC chart)
+Cumulative Revenue Share =
+VAR _rev = [Revenue]
+VAR _all =
+    ADDCOLUMNS ( ALLSELECTED ( Product[product_name] ), "@r", [Revenue] )
+RETURN
+    DIVIDE ( SUMX ( FILTER ( _all, [@r] >= _rev ), [@r] ), SUMX ( _all, [@r] ) )

@@ -1,0 +1,35 @@
+/// What-if parameters for the opex assumption (dataset has no operating expenses)
+table 'Opex Fixed Monthly'
+
+	column Value
+		dataType: decimal
+		formatString: \$#,0
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Opex Fixed Monthly' = calculated
+		mode: import
+		source = GENERATESERIES ( 0, 20000, 500 )
+
+table 'Opex Variable %'
+
+	column Value
+		dataType: decimal
+		formatString: 0%
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Opex Variable %' = calculated
+		mode: import
+		source = GENERATESERIES ( 0, 0.30, 0.01 )
+
+table Assumptions
+
+	column 'Returned Goods Restocked'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: [Returned Goods Restocked]
+
+	partition Assumptions = calculated
+		mode: import
+		source = DATATABLE ( "Returned Goods Restocked", INTEGER, { { 0 } } )
