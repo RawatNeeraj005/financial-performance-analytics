@@ -250,4 +250,4 @@ financial-performance-analytics/
 ```
 
 Related: [Customer 360 Intelligence Platform](https://github.com/RawatNeeraj005/customer-360-analytics) -
-[Portfolio site](https://rawatneeraj005.github.io/portfolio-website/)
+[Portfolio site](https://rawatneeraj005.github.io/)
